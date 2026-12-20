@@ -1,3 +1,25 @@
+# YuriPHB Thermal Print Ultimate 2.0 — Stable (build RC3)
+
+**Edição consolidada para a Print58P de 58 mm**, homologada fisicamente pelo desenvolvedor em Bluetooth SPP. Usa exatamente o executável RC3 aprovado pelo usuário, sem recompilar.
+
+- [Instalador Windows 2.0](dist/YuriPHB-Thermal-Print-Ultimate-2.0-Stable-Instalador.zip)
+- [Relatório de homologação e orientações](dist/YuriPHB-Thermal-Print-Ultimate-2.0-Homologacao.txt)
+- [Código-fonte C# e documentação](ultimate-2.0/)
+- [Compilação e testes Windows: 40/40](https://github.com/YuriPHB/Print58P-Studio/actions/runs/50690926600)
+
+Extraia todo o ZIP e execute `INSTALAR.bat`. Se já usa a RC3, não precisa reinstalar: é o mesmo aplicativo. A janela ainda exibe RC3. O SmartScreen pode alertar porque não há assinatura digital confiável. Não desative a proteção.
+
+**Validado:** instalação/ícone, impressão ASCII, PT-BR, raster, PDF (RC2), saída de QR e Code39. A leitura dos códigos, 80 mm, USB, rede física e integração de fila Windows ainda aguardam homologação.
+
+SHA-256 do ZIP: `491df4e5675ae3d922e5eab3f8edb5aade8bc04c5c39e8f8a95c36699429486c`.
+
+Créditos: Yuri Gomes Junior — YuriPHB LAB, com auxílio do ChatGPT.
+
+> "Deus é amor." — 1 João 4:8
+
+---
+
+## Versão 1.0 preservada
 # YuriPHB Print 58P Studio
 **Versão 1.0 — pré-homologação em hardware**
 
