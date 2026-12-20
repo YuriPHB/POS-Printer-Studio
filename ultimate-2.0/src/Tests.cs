@@ -65,6 +65,7 @@ namespace YuriPHB.Thermal {
             });
             Test("Perfil XML",()=>{string p=Path.GetTempFileName();try{Data.Save(p,new Profile{Port="COM8",Width=576});var x=Data.Load<Profile>(p);Check(x.Port=="COM8"&&x.Width==576);}finally{File.Delete(p);}});
             Test("Job XML",()=>{string p=Path.GetTempFileName();try{Data.Save(p,new Job{Profile=new Profile{Port="COM8"},Payload=new byte[]{1,2,3}});Check(Data.Load<Job>(p).Payload.SequenceEqual(new byte[]{1,2,3}));}finally{File.Delete(p);}});
+            Test("Interface WinForms: construção da janela",()=>{using(var window=new Studio()){Check(window.Text.Contains("Thermal Print Ultimate"));}});
             Report.Add("");Report.Add("Total: "+passes+" aprovados, "+fails+" falhas. Sem uso de impressora.");
             File.WriteAllLines(output,Report,Encoding.UTF8);return fails==0?0:1;
         }

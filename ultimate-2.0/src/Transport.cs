@@ -18,7 +18,7 @@ namespace YuriPHB.Thermal {
         public bool Dither=true;
         public void Check() {
             EscPos.RequireWidth(Width);
-            if(Mode=="COM"){if(!System.Text.RegularExpressions.Regex.IsMatch(Port??"",@"^COM[1-9][0-9]{0,3}$")||Array.IndexOf(EscPos.BaudRates,Baud)<0)throw new ArgumentException("Escolha a porta COM de saída e a velocidade.");}
+            if(Mode=="COM"){if(!System.Text.RegularExpressions.Regex.IsMatch(Port??"",@"\ACOM[1-9][0-9]{0,3}\z")||Array.IndexOf(EscPos.BaudRates,Baud)<0)throw new ArgumentException("Escolha a porta COM de saída e a velocidade.");}
             else if(Mode=="RAW"){if(string.IsNullOrWhiteSpace(Queue))throw new ArgumentException("Escolha a fila de impressão compatível com ESC/POS.");}
             else if(Mode=="TCP"){IPAddress ip;if(!IPAddress.TryParse(Host,out ip)||ip.IsIPv6Multicast||ip.Equals(IPAddress.Any)||ip.Equals(IPAddress.IPv6Any)||ip.Equals(IPAddress.Broadcast)||(ip.AddressFamily==AddressFamily.InterNetwork && ip.GetAddressBytes()[0]>=224)||TcpPort<1||TcpPort>65535)throw new ArgumentException("Informe o IP unicast e porta da impressora. Não usamos varredura de rede.");}
             else throw new ArgumentException("Transporte inválido.");

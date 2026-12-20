@@ -44,7 +44,7 @@ namespace YuriPHB.Thermal {
         }
         // Code 39 HRI; use only documented alphanumeric symbols, no start/stop stars supplied.
         public static byte[] Barcode(string code,int width,int lines) {
-            RequireWidth(width); if(string.IsNullOrWhiteSpace(code)||!Regex.IsMatch(code,@"^[0-9A-Z .$/+%\-]+$"))throw new ArgumentException("Code 39: números, maiúsculas e símbolos permitidos.");
+            RequireWidth(width); if(string.IsNullOrWhiteSpace(code)||!Regex.IsMatch(code,@"\A[0-9A-Z .$/+%\-]+\z"))throw new ArgumentException("Code 39: números, maiúsculas e símbolos permitidos.");
             if(code.Length>Math.Min(30,(width-40)/32-2))throw new ArgumentException("Código muito comprido para a largura; reduza caracteres ou use QR.");
             byte[] data=Encoding.ASCII.GetBytes(code);
             return Join(Init(),new byte[]{27,97,1,29,72,2,29,104,64,29,119,2,29,107,69,(byte)data.Length},data,new byte[]{10},Feed(lines));
