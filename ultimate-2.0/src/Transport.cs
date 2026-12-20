@@ -13,9 +13,9 @@ using System.Linq;
 using System.Collections.Generic;
 namespace YuriPHB.Thermal {
     public class Profile {
-        public string Mode="COM", Port="", Queue="", Host="", Encoding="ASCII";
+        public string Mode="COM", Port="", Queue="", Host="", Encoding="CP850";
         public int TcpPort=9100,Baud=9600, Width=384, Table=2, Feed=3, Threshold=140;
-        public bool Dither=true;
+        public bool Dither=true, CancelAsian=true;
         public void Check() {
             EscPos.RequireWidth(Width);
             if(Mode=="COM"){if(!System.Text.RegularExpressions.Regex.IsMatch(Port??"",@"\ACOM[1-9][0-9]{0,3}\z")||Array.IndexOf(EscPos.BaudRates,Baud)<0)throw new ArgumentException("Escolha a porta COM de saída e a velocidade.");}

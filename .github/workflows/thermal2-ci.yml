@@ -47,6 +47,6 @@ jobs:
       - name: Package executable
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: Thermal-Print-Ultimate-2.0-RC1-Windows
+          name: Thermal-Print-Ultimate-2.0-RC2-Windows
           path: ultimate-2.0/bin/
           if-no-files-found: error

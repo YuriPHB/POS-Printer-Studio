@@ -29,17 +29,17 @@ namespace YuriPHB.Thermal {
         string ProfilePath{get{return Path.Combine(dataDir,"profile.xml");}}
         string LogPath{get{return Path.Combine(dataDir,"diagnostico.log");}}
         ComboBox mode,ports,queues,baud,width,encoding,align,type;TextBox ip,editor,log,status,source;
-        NumericUpDown tcp,table,feed,threshold,qrSize,pdfPage;CheckBox bold,dither,advanced;
+        NumericUpDown tcp,table,feed,threshold,qrSize,pdfPage;CheckBox bold,dither,advanced,cancelAsian;
         Label summary,state,deviceHint;PictureBox preview;TabControl tabs; Button confirmPrint,refreshBtn,saveBtn;
         bool busy,awaitingPhysical;string selectedFile="",lastTarget="";byte[] lastPayload;Profile saved=new Profile();
         public Studio(){
             Directory.CreateDirectory(dataDir);
             try{if(File.Exists(ProfilePath))saved=Data.Load<Profile>(ProfilePath);}catch{}
-            Text="YuriPHB | Thermal Print Ultimate 2.0 RC1";Font=new Font("Segoe UI",10);
+            Text="YuriPHB | Thermal Print Ultimate 2.0 RC2";Font=new Font("Segoe UI",10);
             StartPosition=FormStartPosition.CenterScreen;MinimumSize=new Size(900,690);Size=new Size(1040,780);BackColor=bg;AutoScaleMode=AutoScaleMode.Dpi;
             var header=new Panel{Dock=DockStyle.Top,Height=88,BackColor=dark,Padding=new Padding(20,12,20,8)};
             var title=new Label{Text="THERMAL PRINT ULTIMATE",ForeColor=Color.White,Font=new Font("Segoe UI Semibold",22),Dock=DockStyle.Top,Height=45};
-            summary=new Label{Text="YuriPHB LAB  •  2.0 RC1  |  58 / 80 mm",ForeColor=Color.Gainsboro,Dock=DockStyle.Fill};header.Controls.Add(summary);header.Controls.Add(title);
+            summary=new Label{Text="YuriPHB LAB  •  2.0 RC2  |  58 / 80 mm",ForeColor=Color.Gainsboro,Dock=DockStyle.Fill};header.Controls.Add(summary);header.Controls.Add(title);
             var footer=new Label{Dock=DockStyle.Bottom,Height=32,Text="YuriPHB LAB  |  "+Verse,ForeColor=Color.White,BackColor=dark,TextAlign=ContentAlignment.MiddleCenter};
             tabs=new TabControl{Dock=DockStyle.Fill,Padding=new Point(16,8)};
             Controls.Add(tabs);Controls.Add(footer);Controls.Add(header);
@@ -83,7 +83,8 @@ namespace YuriPHB.Thermal {
             Add(f,Line(LabelOf("Largura útil (pontos)"),width,Btn("58 mm (384)",()=>Select(width,"384"),140),Btn("80 mm (576)",()=>Select(width,"576"),140)));
             advanced=new CheckBox{Text="Mostrar ajuste de firmware / caracteres",AutoSize=true,Checked=false};Add(f,Line(advanced));
             var adv=Line(LabelOf("Codificação",110),encoding,LabelOf("Tabela ESC t",105),table,LabelOf("Avanço",70),feed);
-            Add(f,adv);advanced.CheckedChanged+=(s,e)=>{adv.Visible=advanced.Checked;};adv.Visible=false;
+            cancelAsian=new CheckBox{Text="Desativar modo asiático (FS .) em texto acentuado",AutoSize=true,Checked=true};var asianRow=Line(cancelAsian);
+            Add(f,adv,asianRow);advanced.CheckedChanged+=(s,e)=>{adv.Visible=advanced.Checked;asianRow.Visible=advanced.Checked;};adv.Visible=false;asianRow.Visible=false;
             Add(f,Section("Integração com o Windows"),Line(Btn("Criar fila de texto",CreateQueue,185),Btn("Tornar padrão",DefaultPrinter,155),Btn("Preferências",()=>PrinterUI("/e"),145),Btn("Abrir fila/lista",()=>PrinterUI("/o"),150)));
             Add(f,Note("Criação disponível para COM selecionada ou porta USB existente (modo RAW). Usa driver genérico, se disponível; não remove impressoras nem altera proteções.",43));
             saveBtn=Btn("Salvar perfil",SaveProfile,155,true);
@@ -97,15 +98,15 @@ namespace YuriPHB.Thermal {
                 var detected=await Task.Run(()=>SerialPort.GetPortNames().OrderBy(s=>s).ToArray());
                 ports.Items.Clear();ports.Items.AddRange(detected);Select(ports,oldPort==""?saved.Port:oldPort);
                 try{var q=await Task.Run(()=>Data.Printers());queues.Items.Clear();queues.Items.AddRange(q);Select(queues,oldQueue==""?saved.Queue:oldQueue);
-                    summary.Text="YuriPHB LAB  •  2.0 RC1  |  "+detected.Length+" portas COM / "+q.Length+" filas Windows";
+                    summary.Text="YuriPHB LAB  •  2.0 RC2  |  "+detected.Length+" portas COM / "+q.Length+" filas Windows";
                 }catch(Exception e){WriteLog("Não foi possível ler filas: "+e.Message);}
                 WriteLog("Portas: "+string.Join(", ",detected));
             }catch(Exception e){Error(e.Message);}finally{refreshBtn.Enabled=true;}
         }
         void Restore(){Select(mode,saved.Mode);Select(ports,saved.Port);Select(queues,saved.Queue);Select(baud,saved.Baud.ToString());Select(width,saved.Width.ToString());Select(encoding,saved.Encoding);
-            ip.Text=saved.Host;tcp.Value=Clamp(saved.TcpPort,tcp);table.Value=Clamp(saved.Table,table);feed.Value=Clamp(saved.Feed,feed);threshold.Value=Clamp(saved.Threshold,threshold);dither.Checked=saved.Dither;ModeChanged();}
+            ip.Text=saved.Host;tcp.Value=Clamp(saved.TcpPort,tcp);table.Value=Clamp(saved.Table,table);feed.Value=Clamp(saved.Feed,feed);threshold.Value=Clamp(saved.Threshold,threshold);dither.Checked=saved.Dither;cancelAsian.Checked=saved.CancelAsian;ModeChanged();}
         decimal Clamp(int n,NumericUpDown c){return Math.Max(c.Minimum,Math.Min(c.Maximum,n));}
-        Profile Current(){return new Profile{Mode=Pick(mode),Port=Pick(ports),Queue=Pick(queues),Host=ip.Text.Trim(),TcpPort=(int)tcp.Value,Baud=int.Parse(Pick(baud)),Width=int.Parse(Pick(width)),Encoding=Pick(encoding),Table=(int)table.Value,Feed=(int)feed.Value,Threshold=(int)threshold.Value,Dither=dither.Checked};}
+        Profile Current(){return new Profile{Mode=Pick(mode),Port=Pick(ports),Queue=Pick(queues),Host=ip.Text.Trim(),TcpPort=(int)tcp.Value,Baud=int.Parse(Pick(baud)),Width=int.Parse(Pick(width)),Encoding=Pick(encoding),Table=(int)table.Value,Feed=(int)feed.Value,Threshold=(int)threshold.Value,Dither=dither.Checked,CancelAsian=cancelAsian.Checked};}
         void SaveProfile(){var p=Current();p.Check();Data.Save(ProfilePath,p);saved=p;WriteLog("Perfil salvo.");}
         void ExportProfile(){var p=Current();p.Check();using(var d=new SaveFileDialog{Filter="Perfil XML|*.xml",FileName="thermal-profile.xml"})if(d.ShowDialog()==DialogResult.OK){Data.Save(d.FileName,p);WriteLog("Perfil exportado.");}}
         void ImportProfile(){using(var d=new OpenFileDialog{Filter="Perfil XML|*.xml"})if(d.ShowDialog()==DialogResult.OK){var p=Data.Load<Profile>(d.FileName);p.Check();saved=p;Restore();WriteLog("Perfil importado na tela. Confira a porta/fila e salve se desejar.");}}
@@ -131,7 +132,7 @@ namespace YuriPHB.Thermal {
             var left=new FlowLayoutPanel{Dock=DockStyle.Fill,FlowDirection=FlowDirection.TopDown,WrapContents=false,AutoScroll=true,Padding=new Padding(4)};
             var right=new Panel{Dock=DockStyle.Fill,Padding=new Padding(8)};split.Panel1.Controls.Add(left);split.Panel2.Controls.Add(right);
             split.Panel1.Resize+=(s,e)=>{foreach(Control c in left.Controls)c.Width=Math.Max(380,left.ClientSize.Width-20);};
-            type=Combo(185,"Texto / recibo","Imagem","PDF (uma página)","QR Code nativo","Código de barras 39");
+            type=Combo(185,"Texto / recibo","Texto gráfico (acentos)","Imagem","PDF (uma página)","QR Code nativo","Código de barras 39");
             type.SelectedIndexChanged+=(s,e)=>{selectedFile="";source.Text="";ClearPreview();};
             Add(left,Line(LabelOf("Tipo de impressão",145),type));
             source=Field(245);source.ReadOnly=true;
@@ -162,7 +163,8 @@ namespace YuriPHB.Thermal {
         }
         async Task<byte[]> MakePayload(){
             var p=Current();string kind=Pick(type),txt=editor.Text,file=selectedFile;int pg=(int)pdfPage.Value,size=(int)qrSize.Value;bool b=bold.Checked;int a=align.SelectedIndex;
-            if(kind=="Texto / recibo")return EscPos.Text(txt,p.Encoding,p.Table,p.Feed,b,a);
+            if(kind=="Texto / recibo")return EscPos.Text(txt,p.Encoding,p.Table,p.Feed,b,a,p.CancelAsian);
+            if(kind=="Texto gráfico (acentos)")return await Task.Run(()=>EscPos.TextRaster(txt,p.Width,b,a,p.Feed));
             if(kind=="QR Code nativo")return EscPos.QR(txt.Trim(),size,p.Feed);
             if(kind=="Código de barras 39")return EscPos.Barcode(txt.Trim().ToUpperInvariant(),p.Width,p.Feed);
             using(Bitmap bitmap=await ImageFor(kind,p.Width,file,pg))return await Task.Run(()=>EscPos.Raster(bitmap,p.Width,p.Threshold,p.Dither,p.Feed));
@@ -172,6 +174,7 @@ namespace YuriPHB.Thermal {
             try{
                 var p=Current();string kind=Pick(type);
                 if(kind=="Imagem"||kind=="PDF (uma página)"){var b=await ImageFor(kind,p.Width,selectedFile,(int)pdfPage.Value);SetPreview(b);}
+                else if(kind=="Texto gráfico (acentos)")SetPreview(EscPos.TextBitmap(editor.Text,p.Width,bold.Checked,align.SelectedIndex));
                 else {
                     // Native QR/barcode is generated by the physical printer: show content, not a simulated scannable code.
                     string text=kind=="Texto / recibo"?editor.Text:kind+"\n\n"+editor.Text+"\n\nO símbolo real será gerado pelo firmware.";
@@ -188,8 +191,8 @@ namespace YuriPHB.Thermal {
         void BuildDiag(){
             var f=Stack(Page("3  Diagnóstico"));
             state=Section("Aguardando configuração");Add(f,state,Note("O teste de comunicação não comprova a impressão física. Teste sensores apenas em firmware compatível ESC/POS.",45));
-            Add(f,Line(Btn("Teste ASCII",SendTest,145,true),Btn("Teste de acentos",()=>SendBytes(EscPos.Text("TESTE DE ACENTOS\nJoão • Parnaíba\nSegurança, ação, coração",Pick(encoding),(int)table.Value,(int)feed.Value,false,0)),165),Btn("Consultar status",()=>Diagnose(),160),Btn("Diagnóstico Windows",async()=>await WinDiag(),190)));
-            Add(f,Line(Btn("Teste de imagem",()=>TestImage(),155),Btn("Teste de QR",()=>SendBytes(EscPos.QR("YuriPHB Thermal Print Ultimate",3,3)),140),Btn("Teste código de barras",()=>SendBytes(EscPos.Barcode("12345678",Current().Width,3)),195),Btn("Teste de avanço",()=>SendBytes(EscPos.Join(EscPos.Init(),EscPos.Feed(3))),160)));
+            Add(f,Line(Btn("Teste ASCII",SendTest,145,true),Btn("Teste de acentos",()=>SendBytes(EscPos.Text("TESTE DE ACENTOS\nJoão - Parnaíba\nSegurança, ação, coração",Pick(encoding),(int)table.Value,(int)feed.Value,false,0,cancelAsian.Checked)),165),Btn("Consultar status",()=>Diagnose(),160),Btn("Diagnóstico Windows",async()=>await WinDiag(),190)));
+            Add(f,Line(Btn("Teste gráfico PT-BR",()=>SendBytes(EscPos.TextRaster("TESTE GRÁFICO PT-BR\nJoão - Parnaíba\nSegurança, ação, coração\nDeus é amor. - 1 João 4:8",Current().Width,false,0,3)),185,true),Btn("Teste de imagem",()=>TestImage(),155),Btn("Teste de QR",()=>SendBytes(EscPos.QR("YuriPHB Thermal Print Ultimate",3,3)),140),Btn("Teste código de barras",()=>SendBytes(EscPos.Barcode("12345678",Current().Width,3)),195),Btn("Teste de avanço",()=>SendBytes(EscPos.Join(EscPos.Init(),EscPos.Feed(3))),160)));
             confirmPrint=Btn("Confirmar impressão física",()=>{if(!awaitingPhysical)return;awaitingPhysical=false;state.Text="Impressão física confirmada pelo usuário";confirmPrint.Enabled=false;WriteLog("Confirmação física: "+lastTarget);},245,true);confirmPrint.Enabled=false;
             Add(f,Line(confirmPrint,Btn("Relatar que não imprimiu",()=>{awaitingPhysical=false;confirmPrint.Enabled=false;state.Text="Falha física relatada - revise porta, papel, fila";WriteLog("Usuário relatou: não imprimiu.");},240)));
             status=new TextBox{Multiline=true,ReadOnly=true,ScrollBars=ScrollBars.Vertical,Height=240,Font=new Font("Consolas",10)};Add(f,status);
@@ -225,10 +228,10 @@ namespace YuriPHB.Thermal {
         }
         void ReadLog(){if(log!=null)log.Text=File.Exists(LogPath)?File.ReadAllText(LogPath):"";}
         void WriteLog(string text){string line=DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss")+" | "+text+"\r\n";if(status!=null)status.AppendText(line);if(log!=null)log.AppendText(line);try{if(File.Exists(LogPath)&&new FileInfo(LogPath).Length>1000000)File.Delete(LogPath);File.AppendAllText(LogPath,line);}catch{}}
-        void ExportReport(){using(var d=new SaveFileDialog{Filter="Relatório TXT|*.txt",FileName="thermal-diagnostico.txt"})if(d.ShowDialog()==DialogResult.OK){string content=File.Exists(LogPath)?File.ReadAllText(LogPath):"";File.WriteAllText(d.FileName,"YuriPHB Thermal Print Ultimate 2.0 RC1\r\n"+content+"\r\n"+Verse,Encoding.UTF8);}}
-        void BuildHelp(){var f=Stack(Page("5  Ajuda / Sobre"));Add(f,Section("YuriPHB Thermal Print Ultimate 2.0 RC1"),Note("Desenvolvimento e créditos: YuriPHB LAB. "+Verse,45),
+        void ExportReport(){using(var d=new SaveFileDialog{Filter="Relatório TXT|*.txt",FileName="thermal-diagnostico.txt"})if(d.ShowDialog()==DialogResult.OK){string content=File.Exists(LogPath)?File.ReadAllText(LogPath):"";File.WriteAllText(d.FileName,"YuriPHB Thermal Print Ultimate 2.0 RC2\r\n"+content+"\r\n"+Verse,Encoding.UTF8);}}
+        void BuildHelp(){var f=Stack(Page("5  Ajuda / Sobre"));Add(f,Section("YuriPHB Thermal Print Ultimate 2.0 RC2"),Note("Desenvolvimento e créditos: YuriPHB LAB. "+Verse,45),
             Section("Fluxo para iniciantes"),Note("1. Pareie a impressora no Windows (ou instale o driver USB oficial).\n2. Detecte e selecione a porta/fila correta, e escolha 58 ou 80 mm.\n3. Execute Teste ASCII e confirme que o papel saiu.\n4. Salve o perfil e acesse Imprimir.",105),
-            Section("Compatibilidade e segurança"),Note("ESC/POS via COM, TCP e fila RAW. Não usa driver gráfico próprio, não faz varredura, não muda política global nem desativa proteção. QR, sensores e códigos de barras dependem do firmware. PDF é renderizado por página no Windows.",75),
+            Section("Compatibilidade e segurança"),Note("ESC/POS via COM, TCP e fila RAW. Não usa driver gráfico próprio, não faz varredura, não muda política global nem desativa proteção. QR, sensores e códigos de barras dependem do firmware. Se os acentos falharem no modo texto, use Texto gráfico (acentos). PDF é renderizado por página no Windows.",75),
             Line(Btn("Abrir manual",()=>Open(Script("LEIA-ME.txt")),180),Btn("Abrir GitHub",()=>Open("https://github.com/YuriPHB/Print58P-Studio"),180),Btn("Abrir configurações",()=>Open("ms-settings:printers"),180)));
         }
         void SetBusy(bool on){busy=on;tabs.Enabled=!on;UseWaitCursor=on;if(!on && confirmPrint!=null)confirmPrint.Enabled=awaitingPhysical;}

@@ -17,6 +17,11 @@ namespace YuriPHB.Thermal {
         public static int Run(string output){
             Test("ASCII 58mm init, alinhamento e avanço",()=>{var b=EscPos.Text("ABC","ASCII",2,2,false,0);Check(Contains(b,27,64));Check(Contains(b,65,66,67,27,69,0,10,10,10));});
             Test("CP850 e cedilha",()=>Check(Contains(EscPos.Text("ç","CP850",2,0,false,0),27,116,2,27,97,0,27,69,0,135)));
+            Test("CP850 com cancelamento do modo asiático antes da página de código",()=>Check(Contains(EscPos.Text("João","CP850",2,0,false,0,true),27,64,28,46,27,116,2)));
+            Test("ASCII não envia comando de modo asiático",()=>Check(!Contains(EscPos.Text("ABC","ASCII",0,0,false,0,true),28,46)));
+            Test("Modo asiático opcional desativável",()=>Check(!Contains(EscPos.Text("João","CP850",2,0,false,0,false),28,46)));
+            Test("Raster Unicode 58mm",()=>{var b=EscPos.TextRaster("João, Parnaíba, ação e coração",384,false,0,0);Check(Contains(b,29,118,48,0,48,0));Check(b.Skip(10).Any(x=>x!=0));});
+            Test("Raster Unicode 80mm",()=>{var b=EscPos.TextRaster("Deus é amor",576,true,1,0);Check(Contains(b,29,118,48,0,72,0));});
             Test("CP860",()=>Check(Contains(EscPos.Text("ç","CP860",3,0,false,0),27,116,3)));
             Test("CP1252",()=>Check(Contains(EscPos.Text("ç","CP1252",16,0,false,0),231)));
             Test("Remove caracteres de controle",()=>Check(!Contains(EscPos.Text("A\u001bB","ASCII",0,0,false,0),65,27,66)));

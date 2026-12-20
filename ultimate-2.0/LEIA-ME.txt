@@ -1,4 +1,4 @@
-﻿YuriPHB THERMAL PRINT ULTIMATE 2.0 RC1
+﻿YuriPHB THERMAL PRINT ULTIMATE 2.0 RC2
 =====================================
 Windows 10/11 — ESC/POS — YuriPHB LAB
 "Deus é amor." — 1 João 4:8
@@ -33,6 +33,9 @@ f) Salve o perfil. Opção de ajustes avançados mostra código de caracteres,
    número de tabela do firmware e avanço de linhas.
 g) Para acentos, tente CP850/tabela 2, CP860/tabela 3 ou CP1252/tabela 16.
    As tabelas variam conforme o firmware; use teste de acentos.
+   Se aparecerem ideogramas, marque Desativar modo asiático (FS .) e
+   repita o teste. Se ainda falhar, clique Teste gráfico PT-BR em Diagnóstico;
+   para imprimir documentos, selecione Texto gráfico (acentos).
 
 3. INTEGRAÇÃO WINDOWS / DRIVER
 Clique em Criar fila de texto com a porta COM correta selecionada;
@@ -61,7 +64,7 @@ se o firmware suportar. Teste com um leitor. Code39 limitado à largura.
 Imagens são redimensionadas e convertidas para raster monocromático.
 Exportar ESC/POS gera um arquivo .bin para integração, sem impressão.
 Código-fonte EscPos em src/Core.cs e transportes em src/Transport.cs
-formam a base do SDK; não há REST API ou impressora virtual nesta RC1.
+formam a base do SDK; não há REST API ou impressora virtual nesta RC2.
 
 5. DIAGNÓSTICO
 Teste ASCII, caracteres, raster, QR, código de barras e avanço.
@@ -90,7 +93,7 @@ compilação, renderização ou configuração do driver; não mudam política
 global, registro de Bluetooth, serviços ou proteções.
 
 7. HOMOLOGAÇÃO
-RC1 = candidata a versão estável. O aplicativo V1.0 foi testado pelo usuário
+RC2 = candidata a versão estável. O aplicativo V1.0 foi testado pelo usuário
 com sua Print 58P. V2.0 é reconstrução C# e precisa de homologação no
 Windows e impressora física de 58/80 mm, especialmente USB, rede, sensores,
 códigos nativos e PDF. O instalador executa autoteste antes de instalar.

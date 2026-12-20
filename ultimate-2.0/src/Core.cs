@@ -22,13 +22,49 @@ namespace YuriPHB.Thermal {
         public static byte[] Join(params byte[][] parts) {
             using(var m=new MemoryStream()) { foreach(var p in parts) { if(p==null)continue; m.Write(p,0,p.Length); if(m.Length>12000000)throw new ArgumentException("Trabalho muito grande (máx. 12 MB)."); } return m.ToArray(); }
         }
-        public static byte[] Text(string input, string encoding, int table, int lines, bool bold, int align) {
+        public static byte[] Text(string input, string encoding, int table, int lines, bool bold, int align) { return Text(input,encoding,table,lines,bold,align,false); }
+        public static byte[] Text(string input, string encoding, int table, int lines, bool bold, int align, bool cancelAsian) {
             if(string.IsNullOrWhiteSpace(input)||input.Length>16000)throw new ArgumentException("Digite de 1 a 16.000 caracteres.");
             if(table<0||table>255||align<0||align>2)throw new ArgumentException("Opção inválida.");
             Encoding enc;
             switch(encoding){case "ASCII":enc=Encoding.ASCII;break;case "CP850":enc=Encoding.GetEncoding(850);break;case "CP860":enc=Encoding.GetEncoding(860);break;case "CP1252":enc=Encoding.GetEncoding(1252);break;default:throw new ArgumentException("Codificação inválida.");}
             string cleaned=Regex.Replace(input.Replace("\r\n","\n").Replace("\r","\n"),@"[\x00-\x08\x0B-\x1F\x7F]","");
-            return Join(Init(),encoding=="ASCII"?null:new byte[]{27,116,(byte)table},new byte[]{27,97,(byte)align,27,69,(byte)(bold?1:0)},enc.GetBytes(cleaned),new byte[]{27,69,0,10},Feed(lines));
+            return Join(Init(),cancelAsian&&encoding!="ASCII"?new byte[]{28,46}:null,encoding=="ASCII"?null:new byte[]{27,116,(byte)table},new byte[]{27,97,(byte)align,27,69,(byte)(bold?1:0)},enc.GetBytes(cleaned),new byte[]{27,69,0,10},Feed(lines));
+        }
+        // Unicode raster fallback: Windows draws glyphs rather than relying on firmware code pages.
+        public static Bitmap TextBitmap(string input,int width,bool bold,int align) {
+            RequireWidth(width);
+            if(string.IsNullOrWhiteSpace(input)||input.Length>16000||align<0||align>2)throw new ArgumentException("Texto ou alinhamento inválido.");
+            string cleaned=Regex.Replace(input.Replace("\r\n","\n").Replace("\r","\n").Replace("\t","    "),@"[\x00-\x08\x0B-\x1F\x7F]","");
+            using(var font=new Font("Consolas",18,bold?FontStyle.Bold:FontStyle.Regular,GraphicsUnit.Pixel))
+            using(var measure=new Bitmap(1,1))
+            using(var gm=Graphics.FromImage(measure))
+            using(var fmt=(StringFormat)StringFormat.GenericTypographic.Clone()) {
+                fmt.FormatFlags |= StringFormatFlags.MeasureTrailingSpaces;
+                int rowHeight=(int)Math.Ceiling(font.GetHeight(gm))+4;
+                int cellWidth=Math.Max(1,(int)Math.Ceiling(gm.MeasureString("W",font,PointF.Empty,fmt).Width));
+                int capacity=Math.Max(1,(width-12)/cellWidth);
+                var rows=new List<string>();
+                foreach(string line in cleaned.Split('\n')){
+                    if(line.Length==0){rows.Add("");continue;}
+                    for(int offset=0;offset<line.Length;offset+=capacity)rows.Add(line.Substring(offset,Math.Min(capacity,line.Length-offset)));
+                }
+                int height=12+rowHeight*rows.Count;
+                if(height>12000)throw new ArgumentException("Texto gráfico muito longo; divida em partes.");
+                var bmp=new Bitmap(width,Math.Max(24,height),PixelFormat.Format24bppRgb);
+                using(var g=Graphics.FromImage(bmp)){
+                    g.Clear(Color.White);g.TextRenderingHint=System.Drawing.Text.TextRenderingHint.SingleBitPerPixelGridFit;
+                    for(int i=0;i<rows.Count;i++){
+                        var row=rows[i];float actual=g.MeasureString(row,font,PointF.Empty,fmt).Width;
+                        float x=align==1?(width-actual)/2f:align==2?width-6-actual:6;
+                        g.DrawString(row,font,Brushes.Black,new PointF(Math.Max(6,x),6+i*rowHeight),fmt);
+                    }
+                }
+                return bmp;
+            }
+        }
+        public static byte[] TextRaster(string input,int width,bool bold,int align,int feed) {
+            using(var b=TextBitmap(input,width,bold,align))return Raster(b,width,170,false,feed);
         }
         // Native QR model 2: ESC/POS compatible firmware only.
         static byte[] QrCmd(byte[] payload) {
