@@ -1,0 +1,28 @@
+﻿$ErrorActionPreference='Stop'
+$dest=Join-Path $env:LOCALAPPDATA 'Programs\YuriPHB\ThermalPrintUltimate2'
+$temp=Join-Path $env:TEMP ('yuriphb-build-'+[Guid]::NewGuid().ToString('N'))
+try {
+    $build=Join-Path $PSScriptRoot 'Build.ps1'
+    $p=Start-Process (Join-Path $PSHOME 'powershell.exe') -ArgumentList ('-NoProfile -ExecutionPolicy Bypass -File "'+$build+'" -OutputDir "'+$temp+'"') -Wait -PassThru -NoNewWindow
+    if($p.ExitCode -ne 0){throw 'Não foi possível gerar o executável.'}
+    $exe=Join-Path $temp 'ThermalPrintUltimate.exe'
+    $report=Join-Path $temp 'autoteste.txt'
+    $test=Start-Process -FilePath $exe -ArgumentList ('--self-test "'+$report+'"') -Wait -PassThru
+    if(Test-Path -LiteralPath $report){Get-Content -LiteralPath $report}
+    if($test.ExitCode -ne 0){throw 'Os autotestes falharam. A instalação foi interrompida.'}
+    $null=New-Item -ItemType Directory -Path $dest -Force
+    foreach($name in @('ThermalPrintUltimate.exe','Driver.ps1','RenderPdf.ps1','LEIA-ME.txt','Uninstall.ps1','autoteste.txt')){Copy-Item -LiteralPath (Join-Path $temp $name) -Destination (Join-Path $dest $name) -Force}
+    $shell=New-Object -ComObject WScript.Shell
+    $menu=Join-Path ([Environment]::GetFolderPath('Programs')) 'YuriPHB'
+    $null=New-Item -ItemType Directory -Path $menu -Force
+    foreach($folder in @($menu,[Environment]::GetFolderPath('Desktop'))){
+        $link=$shell.CreateShortcut((Join-Path $folder 'YuriPHB Thermal Ultimate 2.lnk'))
+        $link.TargetPath=Join-Path $dest 'ThermalPrintUltimate.exe';$link.WorkingDirectory=$dest;$link.Description='Thermal Print Ultimate 2.0 RC1';$link.Save()
+    }
+    $un=$shell.CreateShortcut((Join-Path $menu 'Desinstalar Thermal Ultimate 2.lnk'))
+    $un.TargetPath=Join-Path $PSHOME 'powershell.exe'
+    $un.Arguments='-NoProfile -ExecutionPolicy Bypass -File "'+(Join-Path $dest 'Uninstall.ps1')+'"';$un.WorkingDirectory=$env:USERPROFILE;$un.Save()
+    Write-Host 'Instalação concluída. A versão 1.0 foi preservada.' -ForegroundColor Green
+    exit 0
+}catch{Write-Host ('ERRO: '+$_.Exception.Message) -ForegroundColor Red;exit 1}
+finally{if(Test-Path -LiteralPath $temp){Remove-Item -LiteralPath $temp -Recurse -Force -ErrorAction SilentlyContinue}}
