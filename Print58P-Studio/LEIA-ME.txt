@@ -82,4 +82,5 @@ https://learn.microsoft.com/pt-br/windows/win32/printdocs/writeprinter
 https://learn.microsoft.com/powershell/module/printmanagement/add-printer
 https://learn.microsoft.com/powershell/module/printmanagement/add-printerdriver
 
+Central oficial: https://github.com/YuriPHB/POS-Printer-Studio
 Créditos: YuriPHB LAB.

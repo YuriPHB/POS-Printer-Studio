@@ -17,7 +17,7 @@ try{
     $null=New-Item -ItemType Directory -Path $menu -Force
     foreach($folder in @($menu,[Environment]::GetFolderPath('Desktop'))){
         $link=$shell.CreateShortcut((Join-Path $folder 'YuriPHB Thermal Ultimate 2.lnk'))
-        $link.TargetPath=Join-Path $dest 'ThermalPrintUltimate.exe';$link.WorkingDirectory=$dest;$link.Description='Thermal Print Ultimate 2.0 RC3';$link.IconLocation=(Join-Path $dest 'ThermalPrintUltimate.ico')+',0';$link.Save()
+        $link.TargetPath=Join-Path $dest 'ThermalPrintUltimate.exe';$link.WorkingDirectory=$dest;$link.Description='Thermal Print Ultimate 2.0.1';$link.IconLocation=(Join-Path $dest 'ThermalPrintUltimate.ico')+',0';$link.Save()
     }
     $un=$shell.CreateShortcut((Join-Path $menu 'Desinstalar Thermal Ultimate 2.lnk'))
     $un.TargetPath=Join-Path $PSHOME 'powershell.exe'

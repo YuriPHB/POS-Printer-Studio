@@ -73,6 +73,7 @@ namespace YuriPHB.Thermal {
             Test("Interface WinForms: construção da janela com ícone",()=>{using(var window=new Studio()){Check(window.Text.Contains("Thermal Print Ultimate")&&window.Icon!=null);}});
             Test("Teste completo 58 mm",()=>{var b=EscPos.FullTest(384,"CP850",2,true);Check(Contains(b,28,46,27,116,2)&&Contains(b,29,118,48,0,48,0)&&Contains(b,29,107,69,8));});
             Test("Teste completo 80 mm",()=>{var b=EscPos.FullTest(576,"CP850",2,true);Check(Contains(b,29,118,48,0,72,0)&&Contains(b,29,107,69,8));});
+            Test("Endereço da central POS",()=>Check(Studio.ProjectUrl=="https://github.com/YuriPHB/POS-Printer-Studio"));
             Report.Add("");Report.Add("Total: "+passes+" aprovados, "+fails+" falhas. Sem uso de impressora.");
             File.WriteAllLines(output,Report,Encoding.UTF8);return fails==0?0:1;
         }

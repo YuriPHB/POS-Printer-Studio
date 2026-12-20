@@ -1,9 +1,9 @@
 name: Thermal Ultimate 2 Windows CI
 on:
   push:
-    branches: [ultimate-2.0]
+    branches: [main, pos-hub]
     paths:
-      - 'ultimate-2.0/**'
+      - 'Thermal-Print-Ultimate/**'
       - '.github/workflows/thermal2-ci.yml'
   workflow_dispatch:
 permissions:
@@ -16,13 +16,13 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
       - name: Compile on Windows
         shell: powershell
-        working-directory: ultimate-2.0
+        working-directory: Thermal-Print-Ultimate
         run: |
           powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\Build.ps1
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Test C# engine and simulated TCP
         shell: powershell
-        working-directory: ultimate-2.0
+        working-directory: Thermal-Print-Ultimate
         run: |
           $exe = Join-Path $PWD.Path 'bin\ThermalPrintUltimate.exe'
           $report = Join-Path $PWD.Path 'bin\autoteste.txt'
@@ -31,7 +31,7 @@ jobs:
           if ($test.ExitCode -ne 0) { exit $test.ExitCode }
       - name: Test offline PDF render
         shell: powershell
-        working-directory: ultimate-2.0
+        working-directory: Thermal-Print-Ultimate
         run: |
           $pdf = Join-Path $PWD.Path 'test-fixtures\sample.pdf'
           $png = Join-Path $PWD.Path 'bin\pdf-test.png'
@@ -46,6 +46,6 @@ jobs:
       - name: Package executable
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: Thermal-Print-Ultimate-2.0-RC3-Windows
-          path: ultimate-2.0/bin/
+          name: Thermal-Print-Ultimate-2.0.1-Windows
+          path: Thermal-Print-Ultimate/bin/
           if-no-files-found: error

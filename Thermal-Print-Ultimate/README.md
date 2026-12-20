@@ -1,4 +1,4 @@
-# YuriPHB Thermal Print Ultimate 2.0 RC3
+# YuriPHB Thermal Print Ultimate 2.0.1
 Aplicativo C#/.NET Framework para Windows 10/11, com instalação local e
 modo portátil, perfis de 58 mm e 80 mm, transporte COM/SPP, TCP e RAW
 por fila compatível ESC/POS. A edição Print58P Studio 1.0 permanece separada.
@@ -14,6 +14,10 @@ Na Print 58P em teste físico, ASCII, QR e código de barras saíram em papel;
 CP850 produziu ideogramas. O modo texto pode agora enviar FS . antes de ESC t;
 se o firmware não oferecer suporte, use Texto gráfico (acentos), que gera
 bitmap Unicode no Windows. O usuário validou a correção de acentos na RC2 em impressora física de 58 mm.
+
+## Novidades da 2.0.1
+- Novo endereço da central: https://github.com/YuriPHB/POS-Printer-Studio.
+- Mesmo motor ESC/POS da RC3 homologada; nova build exige teste local.
 
 ## Novidades da RC3
 - Ícone próprio no executável, janela e atalhos. Metadados YuriPHB LAB; isso não é assinatura digital.
@@ -34,7 +38,7 @@ bitmap Unicode no Windows. O usuário validou a correção de acentos na RC2 em 
 - Autotestes Windows, incluindo TCP loopback sem impressora.
 
 ## Limites
-RC2 homologada pelo usuário na 58P para impressão ASCII, acentos, raster, PDF e saída de QR/Code39 (leitura não verificada). A RC3 precisa do último teste de instalação. 80 mm, USB, TCP físico, sensores e fila Windows ainda aguardam teste. O SmartScreen pode alertar sobre o executável não assinado; não desative a proteção. Não é um driver gráfico universal. Não há suporte
+RC2 homologada pelo usuário na 58P para impressão ASCII, acentos, raster, PDF e saída de QR/Code39 (leitura não verificada). A RC3 teve instalação, ícone e teste combinado confirmados fisicamente. 80 mm, USB, TCP físico, sensores e fila Windows ainda aguardam teste. O SmartScreen pode alertar sobre o executável não assinado; não desative a proteção. Não é um driver gráfico universal. Não há suporte
 BLE sem COM, impressora virtual, serviço REST, descoberta de IP automática,
 sensor infalível ou garantia de todos os firmwares. O usuário confirma
 a impressão física; envio e aceitação da fila não bastam.

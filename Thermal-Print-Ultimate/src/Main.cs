@@ -12,8 +12,8 @@ using System.Collections.Generic;
 [assembly: System.Reflection.AssemblyProduct("Thermal Print Ultimate")]
 [assembly: System.Reflection.AssemblyCompany("YuriPHB LAB")]
 [assembly: System.Reflection.AssemblyCopyright("YuriPHB LAB")]
-[assembly: System.Reflection.AssemblyVersion("2.0.0.3")]
-[assembly: System.Reflection.AssemblyFileVersion("2.0.0.3")]
+[assembly: System.Reflection.AssemblyVersion("2.0.1.0")]
+[assembly: System.Reflection.AssemblyFileVersion("2.0.1.0")]
 namespace YuriPHB.Thermal {
     static class Program {
         [STAThread] static int Main(string[] args) {
@@ -29,6 +29,7 @@ namespace YuriPHB.Thermal {
         }
     }
     public class Studio:Form {
+        internal const string ProjectUrl="https://github.com/YuriPHB/POS-Printer-Studio";
         const string Verse="“Deus é amor.” — 1 João 4:8";
         readonly Color dark=Color.FromArgb(15,43,60), teal=Color.FromArgb(13,110,112), bg=Color.FromArgb(239,244,248);
         readonly string dataDir=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"YuriPHB","ThermalUltimate2");
@@ -41,11 +42,11 @@ namespace YuriPHB.Thermal {
         public Studio(){
             Directory.CreateDirectory(dataDir);
             try{if(File.Exists(ProfilePath))saved=Data.Load<Profile>(ProfilePath);}catch{}
-            Text="YuriPHB | Thermal Print Ultimate 2.0 RC3"; Icon=System.Drawing.Icon.ExtractAssociatedIcon(Application.ExecutablePath);Font=new Font("Segoe UI",10);
+            Text="YuriPHB | Thermal Print Ultimate 2.0.1"; Icon=System.Drawing.Icon.ExtractAssociatedIcon(Application.ExecutablePath);Font=new Font("Segoe UI",10);
             StartPosition=FormStartPosition.CenterScreen;MinimumSize=new Size(900,690);Size=new Size(1040,780);BackColor=bg;AutoScaleMode=AutoScaleMode.Dpi;
             var header=new Panel{Dock=DockStyle.Top,Height=88,BackColor=dark,Padding=new Padding(20,12,20,8)};
             var title=new Label{Text="THERMAL PRINT ULTIMATE",ForeColor=Color.White,Font=new Font("Segoe UI Semibold",22),Dock=DockStyle.Top,Height=45};
-            summary=new Label{Text="YuriPHB LAB  •  2.0 RC3  |  58 / 80 mm",ForeColor=Color.Gainsboro,Dock=DockStyle.Fill};header.Controls.Add(summary);header.Controls.Add(title);
+            summary=new Label{Text="YuriPHB LAB  •  2.0.1  |  58 / 80 mm",ForeColor=Color.Gainsboro,Dock=DockStyle.Fill};header.Controls.Add(summary);header.Controls.Add(title);
             var footer=new Label{Dock=DockStyle.Bottom,Height=32,Text="YuriPHB LAB  |  "+Verse,ForeColor=Color.White,BackColor=dark,TextAlign=ContentAlignment.MiddleCenter};
             tabs=new TabControl{Dock=DockStyle.Fill,Padding=new Point(16,8)};
             Controls.Add(tabs);Controls.Add(footer);Controls.Add(header);
@@ -105,7 +106,7 @@ namespace YuriPHB.Thermal {
                 var detected=await Task.Run(()=>SerialPort.GetPortNames().OrderBy(s=>s).ToArray());
                 ports.Items.Clear();ports.Items.AddRange(detected);Select(ports,oldPort==""?saved.Port:oldPort);
                 try{var q=await Task.Run(()=>Data.Printers());queues.Items.Clear();queues.Items.AddRange(q);Select(queues,oldQueue==""?saved.Queue:oldQueue);
-                    summary.Text="YuriPHB LAB  •  2.0 RC3  |  "+detected.Length+" portas COM / "+q.Length+" filas Windows";
+                    summary.Text="YuriPHB LAB  •  2.0.1  |  "+detected.Length+" portas COM / "+q.Length+" filas Windows";
                 }catch(Exception e){WriteLog("Não foi possível ler filas: "+e.Message);}
                 WriteLog("Portas: "+string.Join(", ",detected));
             }catch(Exception e){Error(e.Message);}finally{refreshBtn.Enabled=true;}
@@ -241,12 +242,12 @@ namespace YuriPHB.Thermal {
         }
         void ReadLog(){if(log!=null)log.Text=File.Exists(LogPath)?File.ReadAllText(LogPath):"";}
         void WriteLog(string text){string line=DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss")+" | "+text+"\r\n";if(status!=null)status.AppendText(line);if(log!=null)log.AppendText(line);try{if(File.Exists(LogPath)&&new FileInfo(LogPath).Length>1000000)File.Delete(LogPath);File.AppendAllText(LogPath,line);}catch{}}
-        void ExportReport(){using(var d=new SaveFileDialog{Filter="Relatório TXT|*.txt",FileName="thermal-diagnostico.txt"})if(d.ShowDialog()==DialogResult.OK){string content=File.Exists(LogPath)?File.ReadAllText(LogPath):"";File.WriteAllText(d.FileName,"YuriPHB Thermal Print Ultimate 2.0 RC3\r\n"+content+"\r\n"+Verse,Encoding.UTF8);}}
-        void BuildHelp(){var f=Stack(Page("5  Ajuda / Sobre"));Add(f,Section("YuriPHB Thermal Print Ultimate 2.0 RC3"),Note("Desenvolvimento e créditos: YuriPHB LAB. "+Verse,45),
+        void ExportReport(){using(var d=new SaveFileDialog{Filter="Relatório TXT|*.txt",FileName="thermal-diagnostico.txt"})if(d.ShowDialog()==DialogResult.OK){string content=File.Exists(LogPath)?File.ReadAllText(LogPath):"";File.WriteAllText(d.FileName,"YuriPHB Thermal Print Ultimate 2.0.1\r\n"+content+"\r\n"+Verse,Encoding.UTF8);}}
+        void BuildHelp(){var f=Stack(Page("5  Ajuda / Sobre"));Add(f,Section("YuriPHB Thermal Print Ultimate 2.0.1"),Note("Desenvolvimento e créditos: YuriPHB LAB. "+Verse,45),
             Section("Fluxo para iniciantes"),Note("1. Pareie a impressora no Windows (ou instale o driver USB oficial).\n2. Detecte e selecione a porta/fila correta, e escolha 58 ou 80 mm.\n3. Execute Teste ASCII e confirme que o papel saiu.\n4. Salve o perfil e acesse Imprimir.",105),
             Section("Autorização do Windows"),Note("O aplicativo abre como usuário comum; somente criar fila/driver pode solicitar UAC. A distribuição ainda não possui assinatura digital de publicador confiável; o SmartScreen pode mostrar um aviso. Não desative as proteções do Windows.",75),
             Section("Compatibilidade e segurança"),Note("ESC/POS via COM, TCP e fila RAW. Não usa driver gráfico próprio, não faz varredura, não muda política global nem desativa proteção. QR, sensores e códigos de barras dependem do firmware. Se os acentos falharem no modo texto, use Texto gráfico (acentos). PDF é renderizado por página no Windows.",75),
-            Line(Btn("Abrir manual",()=>Open(Script("LEIA-ME.txt")),180),Btn("Abrir GitHub",()=>Open("https://github.com/YuriPHB/Print58P-Studio"),180),Btn("Abrir configurações",()=>Open("ms-settings:printers"),180)));
+            Line(Btn("Abrir manual",()=>Open(Script("LEIA-ME.txt")),180),Btn("Central POS (GitHub)",()=>Open(ProjectUrl),180),Btn("Abrir configurações",()=>Open("ms-settings:printers"),180)));
         }
         void SetBusy(bool on){busy=on;tabs.Enabled=!on;UseWaitCursor=on;if(!on && confirmPrint!=null)confirmPrint.Enabled=awaitingPhysical;}
         static string Script(string f){return Path.Combine(AppDomain.CurrentDomain.BaseDirectory,f);}

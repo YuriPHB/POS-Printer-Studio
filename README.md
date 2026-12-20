@@ -1,52 +1,40 @@
-# YuriPHB Thermal Print Ultimate 2.0 — Stable (build RC3)
+# YuriPHB POS Printer Studio
 
-**Edição consolidada para a Print58P de 58 mm**, homologada fisicamente pelo desenvolvedor em Bluetooth SPP. Usa exatamente o executável RC3 aprovado pelo usuário, sem recompilar.
+Central de projetos de impressão térmica POS/ESC/POS do YuriPHB LAB.
+Windows 10/11 · 58/80 mm · Bluetooth SPP, fila RAW e TCP.
 
-- [Instalador Windows 2.0](dist/YuriPHB-Thermal-Print-Ultimate-2.0-Stable-Instalador.zip)
-- [Relatório de homologação e orientações](dist/YuriPHB-Thermal-Print-Ultimate-2.0-Homologacao.txt)
-- [Código-fonte C# e documentação](ultimate-2.0/)
-- [Compilação e testes Windows: 40/40](https://github.com/YuriPHB/Print58P-Studio/actions/runs/50690926600)
+## Aplicativos
 
-Extraia todo o ZIP e execute `INSTALAR.bat`. Se já usa a RC3, não precisa reinstalar: é o mesmo aplicativo. A janela ainda exibe RC3. O SmartScreen pode alertar porque não há assinatura digital confiável. Não desative a proteção.
+| Projeto | Situação | Downloads |
+|---|---|---|
+| [Thermal Print Ultimate 2.0.1](Thermal-Print-Ultimate/) | Atualização do endereço e identidade do projeto | [Código-fonte 2.0.1](dist/YuriPHB-Thermal-Print-Ultimate-2.0.1-Windows.zip) |
+| Thermal Print Ultimate 2.0 Stable (RC3) | Build homologada em Print58P 58 mm | [Instalador compilado](dist/YuriPHB-Thermal-Print-Ultimate-2.0-Stable-Instalador.zip) |
+| [Print58P Studio 1.0](Print58P-Studio/) | Projeto original PowerShell preservado | [Instalador 1.0](dist/YuriPHB-Print58P-Studio-Windows-1.0.zip) |
 
-**Validado:** instalação/ícone, impressão ASCII, PT-BR, raster, PDF (RC2), saída de QR e Code39. A leitura dos códigos, 80 mm, USB, rede física e integração de fila Windows ainda aguardam homologação.
+A 2.0.1 mantém o mesmo motor da RC3; os instaladores históricos continuam em
+[dist](dist/). Se a versão atual funciona, não há obrigação de atualizar.
+O botão GitHub agora aponta para esta central.
 
-SHA-256 do ZIP: `491df4e5675ae3d922e5eab3f8edb5aade8bc04c5c39e8f8a95c36699429486c`.
+## Recursos compartilhados
 
-Créditos: Yuri Gomes Junior — YuriPHB LAB, com auxílio do ChatGPT.
+- [Drivers e integração Windows](Drivers/) — scripts de fila genérica e limites.
+- [SDK ESC/POS](SDK-ESC-POS/) — motor e transportes C#.
+- [Diagnóstico](Diagnostico/) — testes automatizados e testes de bancada.
+- [Instaladores](Instaladores/) — catálogo de versões, sem duplicar binários.
+- [Documentação](Documentacao/) — guias e registro de homologação.
 
-> "Deus é amor." — 1 João 4:8
+## Compatibilidade
 
----
+A RC3 foi validada por Yuri em uma MobilePrinter/Print58P 58 mm (COM5,
+9600, 384 pontos): instalação, ícone, ASCII, acentos PT-BR, raster e saída
+de QR/Code39; PDF impresso na RC2. Leitura dos códigos, 80 mm, USB, TCP
+físico, sensores e integração de fila ainda aguardam homologação.
+Não se trata de driver gráfico universal. A assinatura digital ainda
+está pendente; não desative as proteções do Windows.
 
-## Versão 1.0 preservada
-# YuriPHB Print 58P Studio
-**Versão 1.0 — pré-homologação em hardware**
+Histórico completo preservado nos ramos [legacy-print58p-1.0](https://github.com/YuriPHB/POS-Printer-Studio/tree/legacy-print58p-1.0)
+e [ultimate-2.0](https://github.com/YuriPHB/POS-Printer-Studio/tree/ultimate-2.0).
 
-Utilitário Windows 10/11 para impressoras térmicas Bluetooth de 58 mm com
-SPP (porta COM) e linguagem ESC/POS. Desenvolvido para YuriPHB LAB.
+**Créditos: Yuri Gomes Junior — YuriPHB LAB, com auxílio do ChatGPT.**
 
-## Instalação
-
-Baixe o arquivo [ZIP de instalação](dist/YuriPHB-Print58P-Studio-Windows-1.0.zip),
-extraia todo o conteúdo e execute `INSTALAR.bat`. Também é possível usar
-`ABRIR-PORTATIL.bat` sem instalação. O pareamento e o PIN ficam a cargo do Windows.
-
-- Escolha a porta COM de saída no painel e faça o teste ASCII.
-- Se funcionar, crie a fila Windows e teste a impressão RAW.
-- Defina a impressora padrão e ajuste a codificação se necessário.
-- Consulte [LEIA-ME.txt](LEIA-ME.txt) para detalhes, limitações e diagnóstico.
-
-## Código e testes
-
-PowerShell 5.1, WinForms e APIs de impressão do Windows; não exige Python,
-dependências externas ou conexão à internet. Execute
-`TESTAR-SEM-IMPRESSORA.bat` para o autoteste de sintaxe e bytes ESC/POS
-sem imprimir. O driver genérico é de texto, não um driver gráfico ou
-driver assinado próprio. Não há suporte garantido a BLE, imagens ou PDFs.
-
-O pacote local teve sua estrutura e conteúdo verificados; a execução real
-no Windows e a comunicação física ainda precisam de homologação.
-Créditos: YuriPHB LAB.
-
-SHA-256 do ZIP: `4f4bd52e0e0d6fb1d69c6dd949bcbeb634d216307aea3e35f1ec64e98304706f`.
+> “Deus é amor.” — 1 João 4:8
