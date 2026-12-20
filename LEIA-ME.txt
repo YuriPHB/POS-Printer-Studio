@@ -1,0 +1,85 @@
+﻿YuriPHB PRINT 58P STUDIO - 1.0 (pré-homologação)
+================================================
+Windows 10/11 | Bluetooth clássico SPP | impressoras ESC/POS
+Desenvolvido para YuriPHB LAB.
+
+COMECE AQUI
+1. Extraia TODO o ZIP para uma pasta no computador.
+2. Confira se a impressora está ligada, com papel e pareada no Bluetooth.
+3. Execute INSTALAR.bat. É uma instalação por usuário, sem internet.
+   Alternativa: ABRIR-PORTATIL.bat abre sem instalar.
+4. Abra o atalho YuriPHB Print 58P, na área de trabalho.
+5. Clique em "Atualizar dispositivos". Em "Porta COM de saída", selecione
+   a porta associada à sua impressora (veja abaixo). Deixe 9600 inicialmente.
+6. Modo COM: clique em "Teste ASCII". Se sair o recibo, a comunicação básica
+   está funcionando. Ajuste a velocidade somente se necessário.
+7. Se desejar, selecione CP850, CP860 ou CP1252 e use "Teste de acentos".
+   Os números de tabela ESC t sugeridos podem variar conforme o firmware.
+8. Digite seu texto e clique "Imprimir texto". Salve o perfil para próxima vez.
+
+COMO IDENTIFICAR A PORTA CORRETA
+- Windows > Configurações > Bluetooth e dispositivos > Dispositivos >
+  Mais configurações de Bluetooth > Portas COM (os nomes variam com a versão).
+- Use a porta de SAÍDA / outgoing associada à Print 58P. A porta de entrada
+  não é o caminho habitual para enviar dados à impressora.
+- Se for necessário, adicione a porta de saída no diálogo de Bluetooth.
+- Em alguns modelos o Bluetooth é BLE, sem COM/SPP. Nesse caso esta versão
+  não atende ao transporte BLE; precisamos identificar o modelo e protocolo.
+- Não é necessário informar nem guardar o PIN no nosso programa: o
+  pareamento é feito pelo Windows. Desconecte o celular para evitar conflitos.
+
+FILA DO WINDOWS / DRIVER
+1. Após teste COM bem-sucedido, clique em "Criar fila Windows (admin)".
+2. Confira a porta escolhida. Aceite o UAC apenas se iniciou o assistente.
+   Ele tenta criar YuriPHB Print 58P (COMx) usando Generic / Text Only,
+   driver de texto do Windows, caso disponível (não instala driver desconhecido).
+3. Volte ao painel e clique "Atualizar dispositivos"; selecione a nova fila.
+4. Selecione modo RAW e clique "Teste ASCII". Verifique se o papel imprimiu.
+   Trabalho aceito pelo spooler não significa entrega física confirmada.
+5. Clique "Definir como padrão". Se o Windows alternar a impressora padrão,
+   desligue "Permitir que o Windows gerencie minha impressora padrão" em
+   Configurações > Impressoras e scanners. Clique novamente.
+6. "Abrir fila" mostra trabalhos pendentes. "Preferências" abre as opções
+   que o driver instalado disponibiliza. Não altere outras filas.
+7. Se o driver genérico não estiver disponível, adicione-o pelo assistente
+   do Windows (Generic / Text Only) ou use driver oficial do fabricante.
+   Se a fila estiver parada, confira o spooler e a porta do dispositivo.
+   Você pode continuar usando o modo COM, sem nenhuma fila do Windows.
+
+IMPORTANTE
+- O driver genérico é de TEXTO. A fila não garante PDF, imagem, impressão
+  gráfica, margens ou página de 58 mm. Essas funções exigem driver específico
+  do fabricante ou conversão dedicada para ESC/POS. Não há driver próprio
+  assinado neste pacote.
+- O papel tem largura nominal de 58 mm; a largura útil e quantidade de
+  caracteres dependem da impressora. O teste tem linhas de 32 caracteres.
+- Não há comandos de corte de papel, gaveta nem alteração de firmware.
+- O modo COM abre e fecha a porta a cada envio; não use simultaneamente com
+  uma fila Windows ativa na mesma porta. Em falha ou tempo limite, confira
+  se houve impressão parcial ou se um trabalho continua pendente.
+- O painel não muda serviços, drivers de outros dispositivos, política
+  de execução global, registro de Bluetooth ou configurações de rede.
+  Os atalhos iniciam PowerShell com política Bypass SOMENTE no processo
+  do aplicativo. Não desative o antivírus nem libere scripts globalmente.
+- Nenhuma transmissão pela internet. O perfil (sem PIN) e o log local
+  ficam em %LOCALAPPDATA%\YuriPHB-Print58P. O texto passa temporariamente por
+  arquivo local, removido ao fim normal da impressão; não imprima dados
+  sensíveis até homologar o sistema. Logs não incluem conteúdo do recibo.
+- O arquivo TESTAR-SEM-IMPRESSORA.bat roda verificações de sintaxe e do
+  gerador de dados ESC/POS no Windows, sem mandar nada à impressora.
+- DESINSTALAR.bat remove aplicativo e atalhos; preserva filas, o pareamento,
+  perfil e diagnóstico. Remova uma fila que não usa pelas configurações
+  do Windows, se desejar.
+
+ESTADO DE VALIDAÇÃO
+O pacote foi revisado e a estrutura do ZIP verificada. A execução em
+Windows, instalação de driver, impressão física, o mapeamento de tabela
+de caracteres e a comunicação COM precisam de teste no seu equipamento.
+Não é uma homologação em hardware.
+
+Referências sobre a fila de impressão:
+https://learn.microsoft.com/pt-br/windows/win32/printdocs/writeprinter
+https://learn.microsoft.com/powershell/module/printmanagement/add-printer
+https://learn.microsoft.com/powershell/module/printmanagement/add-printerdriver
+
+Créditos: YuriPHB LAB.
