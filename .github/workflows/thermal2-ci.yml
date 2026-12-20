@@ -30,7 +30,6 @@ jobs:
           if (Test-Path $report) { Get-Content $report }
           if ($test.ExitCode -ne 0) { exit $test.ExitCode }
       - name: Test offline PDF render
-        continue-on-error: true
         shell: powershell
         working-directory: ultimate-2.0
         run: |
@@ -47,6 +46,6 @@ jobs:
       - name: Package executable
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: Thermal-Print-Ultimate-2.0-RC2-Windows
+          name: Thermal-Print-Ultimate-2.0-RC3-Windows
           path: ultimate-2.0/bin/
           if-no-files-found: error

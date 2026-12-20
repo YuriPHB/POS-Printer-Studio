@@ -8,10 +8,10 @@ try {
     $out=Join-Path $OutputDir 'ThermalPrintUltimate.exe'
     $sources=@(Get-ChildItem -LiteralPath (Join-Path $PSScriptRoot 'src') -Filter '*.cs' | ForEach-Object FullName)
     if($sources.Count -ne 4){throw 'Extraia todos os quatro arquivos .cs do ZIP.'}
-    $flags=@('/nologo','/target:winexe','/platform:anycpu','/langversion:5','/optimize+','/codepage:65001',"/out:$out",'/reference:System.dll','/reference:System.Core.dll','/reference:System.Drawing.dll','/reference:System.Windows.Forms.dll','/reference:System.Management.dll','/reference:System.Xml.dll')
+    $flags=@('/nologo','/target:winexe','/platform:anycpu','/langversion:5','/optimize+','/codepage:65001',"/out:$out",("/win32icon:"+(Join-Path $PSScriptRoot 'ThermalPrintUltimate.ico')),("/win32manifest:"+(Join-Path $PSScriptRoot 'app.manifest')),'/reference:System.dll','/reference:System.Core.dll','/reference:System.Drawing.dll','/reference:System.Windows.Forms.dll','/reference:System.Management.dll','/reference:System.Xml.dll')
     & $csc @flags @sources
     if($LASTEXITCODE -ne 0 -or -not(Test-Path -LiteralPath $out)){throw 'Falha de compilação. Confira a mensagem acima.'}
-    foreach($name in @('Driver.ps1','RenderPdf.ps1','LEIA-ME.txt','Uninstall.ps1')){
+    foreach($name in @('Driver.ps1','RenderPdf.ps1','LEIA-ME.txt','Uninstall.ps1','ThermalPrintUltimate.ico')){
         Copy-Item -LiteralPath (Join-Path $PSScriptRoot $name) -Destination (Join-Path $OutputDir $name) -Force
     }
     Write-Host "EXE gerado localmente em $out" -ForegroundColor Green

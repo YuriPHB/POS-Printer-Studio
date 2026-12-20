@@ -1,4 +1,4 @@
-# YuriPHB Thermal Print Ultimate 2.0 RC2
+# YuriPHB Thermal Print Ultimate 2.0 RC3
 Aplicativo C#/.NET Framework para Windows 10/11, com instalação local e
 modo portátil, perfis de 58 mm e 80 mm, transporte COM/SPP, TCP e RAW
 por fila compatível ESC/POS. A edição Print58P Studio 1.0 permanece separada.
@@ -13,7 +13,14 @@ testar sem instalar. Veja [LEIA-ME.txt](LEIA-ME.txt).
 Na Print 58P em teste físico, ASCII, QR e código de barras saíram em papel;
 CP850 produziu ideogramas. O modo texto pode agora enviar FS . antes de ESC t;
 se o firmware não oferecer suporte, use Texto gráfico (acentos), que gera
-bitmap Unicode no Windows. Esta correção precisa de validação física.
+bitmap Unicode no Windows. O usuário validou a correção de acentos na RC2 em impressora física de 58 mm.
+
+## Novidades da RC3
+- Ícone próprio no executável, janela e atalhos. Metadados YuriPHB LAB; isso não é assinatura digital.
+- Manifesto de usuário comum; só criação de fila/driver solicita elevação.
+- Perfil Print58P PT-BR e restauração do último perfil salvo.
+- Teste completo de ASCII, acentos, raster, QR e Code39.
+- Evita solicitar elevação novamente ao encontrar uma fila de mesmo nome; confira o driver/porta.
 
 ## O que está incluído
 - Assistente de configuração, detecção COM/filas Windows, teste físico guiado.
@@ -27,8 +34,7 @@ bitmap Unicode no Windows. Esta correção precisa de validação física.
 - Autotestes Windows, incluindo TCP loopback sem impressora.
 
 ## Limites
-RC2 ainda precisa de homologação física, inclusive na 58P já testada
-com a versão anterior. Não é um driver gráfico universal. Não há suporte
+RC2 homologada pelo usuário na 58P para impressão ASCII, acentos, raster, PDF e saída de QR/Code39 (leitura não verificada). A RC3 precisa do último teste de instalação. 80 mm, USB, TCP físico, sensores e fila Windows ainda aguardam teste. O SmartScreen pode alertar sobre o executável não assinado; não desative a proteção. Não é um driver gráfico universal. Não há suporte
 BLE sem COM, impressora virtual, serviço REST, descoberta de IP automática,
 sensor infalível ou garantia de todos os firmwares. O usuário confirma
 a impressão física; envio e aceitação da fila não bastam.

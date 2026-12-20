@@ -70,7 +70,9 @@ namespace YuriPHB.Thermal {
             });
             Test("Perfil XML",()=>{string p=Path.GetTempFileName();try{Data.Save(p,new Profile{Port="COM8",Width=576});var x=Data.Load<Profile>(p);Check(x.Port=="COM8"&&x.Width==576);}finally{File.Delete(p);}});
             Test("Job XML",()=>{string p=Path.GetTempFileName();try{Data.Save(p,new Job{Profile=new Profile{Port="COM8"},Payload=new byte[]{1,2,3}});Check(Data.Load<Job>(p).Payload.SequenceEqual(new byte[]{1,2,3}));}finally{File.Delete(p);}});
-            Test("Interface WinForms: construção da janela",()=>{using(var window=new Studio()){Check(window.Text.Contains("Thermal Print Ultimate"));}});
+            Test("Interface WinForms: construção da janela com ícone",()=>{using(var window=new Studio()){Check(window.Text.Contains("Thermal Print Ultimate")&&window.Icon!=null);}});
+            Test("Teste completo 58 mm",()=>{var b=EscPos.FullTest(384,"CP850",2,true);Check(Contains(b,28,46,27,116,2)&&Contains(b,29,118,48,0,48,0)&&Contains(b,29,107,69,8));});
+            Test("Teste completo 80 mm",()=>{var b=EscPos.FullTest(576,"CP850",2,true);Check(Contains(b,29,118,48,0,72,0)&&Contains(b,29,107,69,8));});
             Report.Add("");Report.Add("Total: "+passes+" aprovados, "+fails+" falhas. Sem uso de impressora.");
             File.WriteAllLines(output,Report,Encoding.UTF8);return fails==0?0:1;
         }

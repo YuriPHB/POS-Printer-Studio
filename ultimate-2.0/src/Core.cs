@@ -114,6 +114,12 @@ namespace YuriPHB.Thermal {
                 var tail=Feed(feed);m.Write(tail,0,tail.Length);return m.ToArray();
             }
         }
+        public static byte[] FullTest(int width,string encoding,int table,bool cancelAsian) {
+            return Join(TestReceipt(width),Text("TESTE PT-BR\nJoão - Parnaíba\nSegurança, ação, coração",encoding,table,1,false,0,cancelAsian),
+                TextRaster("GRÁFICO PT-BR\nJoão - Parnaíba\nSegurança, ação, coração",width,false,0,1),
+                QR("YuriPHB Thermal Print Ultimate",3,1),Barcode("12345678",width,1),
+                Text("YuriPHB LAB\nDeus é amor. - 1 João 4:8",encoding,table,3,false,0,cancelAsian));
+        }
         public static byte[] TestReceipt(int width) {
             RequireWidth(width);
             int n=width/12; string line=new string('-',n);
