@@ -1,8 +1,2 @@
-# Instaladores Windows
-Os arquivos ficam em [dist](../dist/), preservando links antigos.
-- [2.0.1 — Central POS](../dist/YuriPHB-Thermal-Print-Ultimate-2.0.1-Instalador.zip) — novo endereço; 41 testes aprovados.
-- [2.0 Stable — RC3 homologada](../dist/YuriPHB-Thermal-Print-Ultimate-2.0-Stable-Instalador.zip)
-- [Print58P Studio 1.0 original](../dist/YuriPHB-Print58P-Studio-Windows-1.0.zip)
-Extraia todos os arquivos e rode INSTALAR.bat. As assinaturas digitais ainda estão pendentes, de modo que o SmartScreen pode alertar. Não desative a proteção.
-
-> “Deus é amor.” — 1 João 4:8
+# Instalador POS Printer Studio 1.0.0
+A distribuição oficial é preparada pela [CI Windows](https://github.com/YuriPHB/POS-Printer-Studio/actions). Extraia todos os arquivos e rode INSTALAR.bat. O instalador executa autotestes antes de copiar arquivos. Não desative a proteção do Windows; a assinatura digital ainda está pendente.

@@ -1,7 +1,7 @@
 @echo off
 setlocal
 cd /d "%~dp0"
-title YuriPHB Thermal Ultimate 2 - Portatil
+title YuriPHB POS Printer Studio - Portatil
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File "%~dp0Build.ps1"
 if errorlevel 1 (
  pause

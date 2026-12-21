@@ -1,4 +1,4 @@
-﻿YuriPHB THERMAL PRINT ULTIMATE 2.0.1
+﻿YuriPHB POS PRINTER STUDIO 1.0.0
 =====================================
 Windows 10/11 — ESC/POS — YuriPHB LAB
 "Deus é amor." — 1 João 4:8
@@ -9,10 +9,10 @@ Clique em INSTALAR.bat. O instalador usa o compilador C# do .NET Framework
 do Windows para gerar o EXE localmente, executa a bateria de autotestes
 e só instala se ela terminar sem erros. Não precisa de SDK externo,
 internet ou desativação de antivírus. Nenhuma fila é alterada na instalação.
-O atalho YuriPHB Thermal Ultimate 2 ficará na área de trabalho e menu Iniciar.
+O atalho YuriPHB POS Printer Studio ficará na área de trabalho e menu Iniciar.
 Alternativa: ABRIR-PORTATIL.bat compila e abre sem instalar.
 TESTAR-SEM-IMPRESSORA.bat compila e executa testes de dados e TCP loopback.
-A versão Print 58P Studio 1.0 permanece intacta e pode ser usada como fallback.
+O instalador preserva as filas e os perfis existentes.
 O atalho tem ícone próprio. O aplicativo roda com a conta do usuário.
 Se o SmartScreen exibir um aviso azul, a distribuição ainda não é assinada
 por publicador confiável. Isso não é um laudo de malware: verifique origem,
@@ -70,7 +70,7 @@ se o firmware suportar. Teste com um leitor. Code39 limitado à largura.
 Imagens são redimensionadas e convertidas para raster monocromático.
 Exportar ESC/POS gera um arquivo .bin para integração, sem impressão.
 Código-fonte EscPos em src/Core.cs e transportes em src/Transport.cs
-formam a base do SDK; não há REST API ou impressora virtual nesta 2.0.1.
+formam a base do SDK; não há REST API ou impressora virtual nesta 1.0.0.
 
 5. DIAGNÓSTICO
 Teste ASCII, caracteres, raster, QR, código de barras e avanço.
@@ -94,22 +94,22 @@ temporariamente em XML e removido ao final normal; falhas abruptas podem
 deixar arquivos job-*.xml na pasta. Reimpressão do último envio apenas na
 sessão atual, mediante confirmação explícita; histórico guarda metadados.
 Perfis podem ser importados/exportados; confira a porta antes de salvar.
-DESINSTALAR.bat preserva versão 1.0, pareamentos, filas e perfis. Remova
+DESINSTALAR.bat preserva pareamentos, filas e perfis. Remova
 manualmente a fila de que não precisa nas configurações do Windows.
 Scripts usam ExecutionPolicy Bypass apenas no próprio processo de início,
 compilação, renderização ou configuração do driver; não mudam política
 global, registro de Bluetooth, serviços ou proteções.
 
-7. HOMOLOGAÇÃO
-2.0.1 = atualização de identidade e endereço da central POS. A RC2 foi testada fisicamente pelo usuário
-em Windows com MobilePrinter/Print58P (58 mm, COM5, 9600, 384 pontos):
-ASCII, acentuação PT-BR, raster, PDF e saída de QR/Code39. A leitura dos
-códigos não foi confirmada. 80 mm, USB, TCP físico, sensores e fila Windows
-ainda aguardam homologação física. A RC3 foi validada pelo usuário para instalação, ícone e teste combinado.
-A 2.0.1 preserva o motor e transportes da RC3 e altera apenas identidade,
-atalho e link GitHub. A nova build precisa de verificação local.
-O instalador executa autoteste antes de instalar.
-Não há garantia de compatibilidade universal.
+7. HOMOLOGAÇÃO E COMPATIBILIDADE
+1.0.0 é a nova identidade oficial do projeto, baseada no motor da 2.0.1.
+Testes físicos anteriores: Print58P / MobilePrinter, Bluetooth SPP, COM5,
+9600 bps, 384 pontos, ASCII, PT-BR, raster, PDF e saída de QR/Code39.
+Instalação e ícone também foram confirmados em uma build anterior.
+A leitura dos códigos e a edição 1.0.0 precisam de confirmação física.
+Outras impressoras ESC/POS de 58/80 mm via COM, TCP ou RAW são candidatas,
+não homologadas. USB, 80 mm, TCP físico, fila Windows e sensores pendentes.
+Consulte o relatório de autoteste da distribuição; o instalador também
+executa testes locais antes de instalar. Não é um driver universal.
 Referências:
 https://learn.microsoft.com/en-us/windows/win32/printdocs/writeprinter
 https://learn.microsoft.com/en-us/uwp/api/windows.data.pdf.pdfpage.rendertostreamasync

@@ -1,4 +1,4 @@
-name: Thermal Ultimate 2 Windows CI
+name: POS Printer Studio 1.0.0 Windows CI
 on:
   push:
     branches: [main, pos-hub]
@@ -43,9 +43,17 @@ jobs:
             if ($im.Width -ne 384 -or $im.Height -le 0) { throw 'PDF image dimensions incorrect' }
             Write-Host "PDF render OK: $($im.Width)x$($im.Height)"
           } finally { $im.Dispose(); Remove-Item $png }
+      - name: Prepare installer
+        shell: powershell
+        working-directory: Thermal-Print-Ultimate
+        run: |
+          Copy-Item Install-Ready.ps1 bin\Install.ps1
+          Copy-Item INSTALAR.bat,DESINSTALAR.bat bin\
+          @('@echo off','cd /d "%~dp0"','start "" "%~dp0ThermalPrintUltimate.exe"') | Set-Content bin\ABRIR-PORTATIL.bat -Encoding ASCII
+          @('@echo off','cd /d "%~dp0"','start "" /wait "%~dp0ThermalPrintUltimate.exe" --self-test "%TEMP%\pos-autoteste.txt"','set rc=%errorlevel%','type "%TEMP%\pos-autoteste.txt"','pause','exit /b %rc%') | Set-Content bin\TESTAR-SEM-IMPRESSORA.bat -Encoding ASCII
       - name: Package executable
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: Thermal-Print-Ultimate-2.0.1-Windows
+          name: POS-Printer-Studio-1.0.0-Windows
           path: Thermal-Print-Ultimate/bin/
           if-no-files-found: error

@@ -1,6 +1,5 @@
 # Diagnóstico
-No Thermal Print Ultimate, selecione a porta correta, depois Diagnóstico > Teste completo em uma folha. Confirme a impressão física e leia QR/Code39 com leitor externo. Para testar sem impressora, execute TESTAR-SEM-IMPRESSORA.bat. O log é local e pode ser exportado.
-- [Relatório 2.0 homologado](../dist/YuriPHB-Thermal-Print-Ultimate-2.0-Homologacao.txt)
+No POS Printer Studio 1.0.0, selecione a porta correta e abra Diagnóstico > Teste completo em uma folha. Confirme a impressão no papel e leia QR/Code39 com leitor externo. Para testar sem impressora, execute TESTAR-SEM-IMPRESSORA.bat. O log é local e exportável.
 - [Testes C#](../Thermal-Print-Ultimate/src/Tests.cs)
-
-> “Deus é amor.” — 1 João 4:8
+- [CI Windows](https://github.com/YuriPHB/POS-Printer-Studio/actions)
+- [Compatibilidade e limites](../Thermal-Print-Ultimate/README.md)
