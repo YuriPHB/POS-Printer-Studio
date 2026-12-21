@@ -18,9 +18,12 @@ Painel de configuração, impressão e diagnóstico para impressoras térmicas P
 ## Compatibilidade
 | Situação | Equipamento / recurso |
 |---|---|
-| Teste físico em builds anteriores | MobilePrinter / Print58P 58 mm, COM5, 9600 bps, 384 pontos: instalação, ASCII, acentos, raster, PDF e emissão QR/Code39 |
+| Teste físico 1.0.0 — evidência de impressão | Print58P/MobilePrinter 58 mm: recibo POS Printer Studio, ASCII, acentos PT-BR, raster de texto, emissão QR/Code39. Contraste baixo; leitura dos códigos não confirmada. |
+| Testes físicos em builds anteriores | Perfil COM5/SPP, 9600 bps, 384 pontos: instalação, ícone e PDF, além das funções acima. |
 | Previsto, não homologado | Outros modelos ESC/POS 58/80 mm via COM/SPP, TCP e RAW/USB com fila compatível |
-| Pendente | Teste físico 1.0.0, leitura dos códigos, USB, 80 mm, TCP físico, sensores e integração de fila |
+| Pendente | Leitura dos códigos, PDF nesta edição, USB, 80 mm, TCP físico, sensores e integração de fila |
+
+[Registro atualizado de homologação 1.0.0](Documentacao/HOMOLOGACAO-1.0.0.md).
 
 Não é driver gráfico universal. A assinatura digital ainda está pendente; não desative proteções do Windows.
 
