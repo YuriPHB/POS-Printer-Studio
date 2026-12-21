@@ -2,9 +2,12 @@
 
 Painel de configuração, impressão e diagnóstico para impressoras térmicas POS/ESC/POS, voltado a usuários, técnicos e manutenção de bancada. Windows 10/11 · 58/80 mm · Bluetooth SPP, RAW e TCP.
 
-**Versão oficial 1.0.0 — marco inicial do projeto.** Motor consolidado da base 2.0.1. A compilação e os testes da nova edição são acompanhados em [GitHub Actions](https://github.com/YuriPHB/POS-Printer-Studio/actions). Não confundir testes de software com homologação física.
+**Versão oficial 1.0.0 — marco inicial do projeto.** Motor consolidado da base 2.0.1. Compilação Windows concluída: **42 autotestes aprovados, zero falhas**; renderização PDF 384 × 213 pontos. [Resultado CI Windows](https://github.com/YuriPHB/POS-Printer-Studio/actions/runs/50702773247). Não confundir testes de software com homologação física.
 
 ## Distribuição
+- [Instalador compilado 1.0.0](dist/YuriPHB-POS-Printer-Studio-1.0.0-Instalador.zip) — extraia e execute INSTALAR.bat.
+- [Pacote-fonte 1.0.0](dist/YuriPHB-POS-Printer-Studio-1.0.0-Fonte.zip)
+- [SHA-256](dist/SHA256SUMS.txt)
 - [Código-fonte e instruções](Thermal-Print-Ultimate/)
 - [Instaladores](Instaladores/)
 - [Drivers e integração Windows](Drivers/)
