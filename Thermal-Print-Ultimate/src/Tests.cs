@@ -70,10 +70,12 @@ namespace YuriPHB.Thermal {
             });
             Test("Perfil XML",()=>{string p=Path.GetTempFileName();try{Data.Save(p,new Profile{Port="COM8",Width=576});var x=Data.Load<Profile>(p);Check(x.Port=="COM8"&&x.Width==576);}finally{File.Delete(p);}});
             Test("Job XML",()=>{string p=Path.GetTempFileName();try{Data.Save(p,new Job{Profile=new Profile{Port="COM8"},Payload=new byte[]{1,2,3}});Check(Data.Load<Job>(p).Payload.SequenceEqual(new byte[]{1,2,3}));}finally{File.Delete(p);}});
-            Test("Interface WinForms: construção da janela com ícone",()=>{using(var window=new Studio()){Check(window.Text=="YuriPHB | POS Printer Studio "+Studio.ReleaseVersion&&window.Icon!=null);}});
+            Test("Interface WinForms: janela com ícone e perfil isolado",()=>{string dir=Path.Combine(Path.GetDirectoryName(Path.GetFullPath(output)),"studio-test-"+Guid.NewGuid().ToString("N"));try{using(var window=new Studio(dir)){Check(window.Text=="YuriPHB | POS Printer Studio "+Studio.ReleaseVersion&&window.Icon!=null);}}finally{if(Directory.Exists(dir))Directory.Delete(dir,false);}});
             Test("Teste completo 58 mm",()=>{var b=EscPos.FullTest(384,"CP850",2,true);Check(Contains(b,28,46,27,116,2)&&Contains(b,29,118,48,0,48,0)&&Contains(b,29,107,69,8));});
             Test("Teste completo 80 mm",()=>{var b=EscPos.FullTest(576,"CP850",2,true);Check(Contains(b,29,118,48,0,72,0)&&Contains(b,29,107,69,8));});
-            Test("Identidade da edição 1.0.0",()=>{Check(Studio.ReleaseVersion=="1.0.0");Check(typeof(Studio).Assembly.GetName().Version.ToString()=="1.0.0.0");});
+            Test("Identidade da edição 1.0.1-LAB",()=>{Check(Studio.ReleaseVersion=="1.0.1-LAB");Check(typeof(Studio).Assembly.GetName().Version.ToString()=="1.0.1.0");});
+            Test("Cabeçalho POS consistente em 58 e 80 mm",()=>{foreach(int width in new[]{384,576}){var receipt=EscPos.TestReceipt(width);Check(Contains(receipt,Encoding.ASCII.GetBytes("YURIPHB POS PRINTER STUDIO")));Check(!Contains(receipt,Encoding.ASCII.GetBytes("THERMAL ULTIMATE")));}});
+            Test("QR de diagnóstico usa a identidade POS",()=>{foreach(int width in new[]{384,576}){var b=EscPos.FullTest(width,"CP850",2,true);Check(Contains(b,Encoding.ASCII.GetBytes("YuriPHB POS Printer Studio")));Check(!Contains(b,Encoding.ASCII.GetBytes("YuriPHB Thermal Print Ultimate")));}});
             Test("Endereço da central POS",()=>Check(Studio.ProjectUrl=="https://github.com/YuriPHB/POS-Printer-Studio"));
             Report.Add("");Report.Add("Total: "+passes+" aprovados, "+fails+" falhas. Sem uso de impressora.");
             File.WriteAllLines(output,Report,Encoding.UTF8);return fails==0?0:1;

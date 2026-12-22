@@ -31,3 +31,6 @@ Testar leitura dos códigos, contraste, PDF nesta edição, 80 mm, USB/TCP e sen
 
 ## Histórico de organização
 - 2026-12-21: estado consolidado a partir da documentação Git; nenhuma alteração funcional nem nova homologação feita nesta auditoria.
+
+## Continuidade LAB — 22/12/2026
+- lab/pos-identidade-1.0.1-20261222: candidata 1.0.1-LAB, identidade corrigida e teste de interface isolado; 44/44 autotestes Windows, sem impressora. [Relatório](Documentacao/HOMOLOGACAO-1.0.1-LAB.md). A edição oficial 1.0.0 permanece em main e dist. Próximo: homologação física e assinatura; não substituir instalador.

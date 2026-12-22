@@ -117,13 +117,13 @@ namespace YuriPHB.Thermal {
         public static byte[] FullTest(int width,string encoding,int table,bool cancelAsian) {
             return Join(TestReceipt(width),Text("TESTE PT-BR\nJoão - Parnaíba\nSegurança, ação, coração",encoding,table,1,false,0,cancelAsian),
                 TextRaster("GRÁFICO PT-BR\nJoão - Parnaíba\nSegurança, ação, coração",width,false,0,1),
-                QR("YuriPHB Thermal Print Ultimate",3,1),Barcode("12345678",width,1),
+                QR("YuriPHB POS Printer Studio",3,1),Barcode("12345678",width,1),
                 Text("YuriPHB LAB\nDeus é amor. - 1 João 4:8",encoding,table,3,false,0,cancelAsian));
         }
         public static byte[] TestReceipt(int width) {
             RequireWidth(width);
             int n=width/12; string line=new string('-',n);
-            return Text("YuriPHB THERMAL ULTIMATE\nTESTE ASCII\n"+line+"\n"+new string('1',n)+"\n"+line+"\nDeus e amor - 1 Joao 4:8","ASCII",0,3,false,0);
+            return Text("YURIPHB POS PRINTER STUDIO\nTESTE ASCII\n"+line+"\n"+new string('1',n)+"\n"+line+"\nDeus e amor - 1 Joao 4:8","ASCII",0,3,false,0);
         }
         public static string DecodeStatus(int n,int value) {
             // Many clones do not support Epson's real-time status. Validate fixed bits (0,1,4,7).
