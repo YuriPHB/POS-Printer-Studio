@@ -91,7 +91,7 @@ namespace YuriPHB.Thermal {
         static void Check(bool ok){if(!ok)throw new Win32Exception(Marshal.GetLastWin32Error());}
         public static uint Send(string name, byte[] data){
             IntPtr h;Check(OpenPrinter(name,out h,IntPtr.Zero));bool started=false;
-            try{uint id=StartDocPrinter(h,1,new Doc{pDocName="YuriPHB Thermal Ultimate",pDatatype="RAW"});Check(id!=0);started=true;
+            try{uint id=StartDocPrinter(h,1,new Doc{pDocName="YuriPHB POS Printer Studio",pDatatype="RAW"});Check(id!=0);started=true;
                 Check(StartPagePrinter(h));uint n;Check(WritePrinter(h,data,(uint)data.Length,out n));if(n!=data.Length)throw new IOException("Envio parcial ao spooler.");
                 Check(EndPagePrinter(h));Check(EndDocPrinter(h));started=false;return id;
             }finally{if(started)AbortPrinter(h);ClosePrinter(h);}

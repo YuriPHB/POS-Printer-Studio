@@ -12,8 +12,8 @@ using System.Collections.Generic;
 [assembly: System.Reflection.AssemblyProduct("POS Printer Studio")]
 [assembly: System.Reflection.AssemblyCompany("YuriPHB LAB")]
 [assembly: System.Reflection.AssemblyCopyright("YuriPHB LAB")]
-[assembly: System.Reflection.AssemblyVersion("1.0.0.0")]
-[assembly: System.Reflection.AssemblyFileVersion("1.0.0.0")]
+[assembly: System.Reflection.AssemblyVersion("1.0.1.0")]
+[assembly: System.Reflection.AssemblyFileVersion("1.0.1.0")]
 namespace YuriPHB.Thermal {
     static class Program {
         [STAThread] static int Main(string[] args) {
@@ -25,22 +25,24 @@ namespace YuriPHB.Thermal {
                     Data.Save(args[2],r);return r.Ok?0:1;
                 }
                 Application.EnableVisualStyles();Application.SetCompatibleTextRenderingDefault(false);Application.Run(new Studio());return 0;
-            }catch(Exception e){MessageBox.Show(e.Message,"Thermal Ultimate",MessageBoxButtons.OK,MessageBoxIcon.Error);return 1;}
+            }catch(Exception e){MessageBox.Show(e.Message,"POS Printer Studio",MessageBoxButtons.OK,MessageBoxIcon.Error);return 1;}
         }
     }
     public class Studio:Form {
-        internal const string ReleaseVersion="1.0.0";
+        internal const string ReleaseVersion="1.0.1-LAB";
         internal const string ProjectUrl="https://github.com/YuriPHB/POS-Printer-Studio";
         const string Verse="“Deus é amor.” — 1 João 4:8";
         readonly Color dark=Color.FromArgb(15,43,60), teal=Color.FromArgb(13,110,112), bg=Color.FromArgb(239,244,248);
-        readonly string dataDir=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"YuriPHB","ThermalUltimate2");
+        readonly string dataDir;
         string ProfilePath{get{return Path.Combine(dataDir,"profile.xml");}}
         string LogPath{get{return Path.Combine(dataDir,"diagnostico.log");}}
         ComboBox mode,ports,queues,baud,width,encoding,align,type;TextBox ip,editor,log,status,source;
         NumericUpDown tcp,table,feed,threshold,qrSize,pdfPage;CheckBox bold,dither,advanced,cancelAsian;
         Label summary,state,deviceHint;PictureBox preview;TabControl tabs; Button confirmPrint,refreshBtn,saveBtn;
         bool busy,awaitingPhysical;string selectedFile="",lastTarget="";byte[] lastPayload;Profile saved=new Profile();
-        public Studio(){
+        public Studio():this(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"YuriPHB","ThermalUltimate2")){}
+        internal Studio(string dataDirectory){
+            dataDir=dataDirectory;
             Directory.CreateDirectory(dataDir);
             try{if(File.Exists(ProfilePath))saved=Data.Load<Profile>(ProfilePath);}catch{}
             Text="YuriPHB | POS Printer Studio "+ReleaseVersion; Icon=System.Drawing.Icon.ExtractAssociatedIcon(Application.ExecutablePath);Font=new Font("Segoe UI",10);
@@ -66,7 +68,7 @@ namespace YuriPHB.Thermal {
         NumericUpDown Num(int min,int max,int n,int w=90){return new NumericUpDown{Minimum=min,Maximum=max,Value=n,Width=w};}
         Button Btn(string name,Action click,int w=170,bool primary=false){var b=new Button{Text=name,Width=w,Height=37,FlatStyle=FlatStyle.Flat,BackColor=primary?teal:Color.White,ForeColor=primary?Color.White:dark,Margin=new Padding(3)};b.FlatAppearance.BorderColor=Color.FromArgb(194,209,215);b.Click+=(s,e)=>Guard(click);return b;}
         void Guard(Action a){try{a();}catch(Exception ex){Error(ex.Message);}}
-        void Error(string message){WriteLog("ERRO: "+message);MessageBox.Show(message,"Thermal Ultimate",MessageBoxButtons.OK,MessageBoxIcon.Warning);}
+        void Error(string message){WriteLog("ERRO: "+message);MessageBox.Show(message,"POS Printer Studio",MessageBoxButtons.OK,MessageBoxIcon.Warning);}
         void Add(FlowLayoutPanel parent,params Control[] controls){foreach(var c in controls){c.Width=Math.Max(380,parent.ClientSize.Width-24);parent.Controls.Add(c);}}
         FlowLayoutPanel Line(params Control[] controls){var r=Row();foreach(var c in controls)r.Controls.Add(c);return r;}
         string Pick(ComboBox c){return c.SelectedItem==null?"":c.SelectedItem.ToString();}
@@ -243,8 +245,8 @@ namespace YuriPHB.Thermal {
         }
         void ReadLog(){if(log!=null)log.Text=File.Exists(LogPath)?File.ReadAllText(LogPath):"";}
         void WriteLog(string text){string line=DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss")+" | "+text+"\r\n";if(status!=null)status.AppendText(line);if(log!=null)log.AppendText(line);try{if(File.Exists(LogPath)&&new FileInfo(LogPath).Length>1000000)File.Delete(LogPath);File.AppendAllText(LogPath,line);}catch{}}
-        void ExportReport(){using(var d=new SaveFileDialog{Filter="Relatório TXT|*.txt",FileName="thermal-diagnostico.txt"})if(d.ShowDialog()==DialogResult.OK){string content=File.Exists(LogPath)?File.ReadAllText(LogPath):"";File.WriteAllText(d.FileName,"YuriPHB POS Printer Studio 1.0.0\r\n"+content+"\r\n"+Verse,Encoding.UTF8);}}
-        void BuildHelp(){var f=Stack(Page("Ajuda / Sobre"));Add(f,Section("YuriPHB POS Printer Studio 1.0.0"),Note("Yuri Gomes Junior — YuriPHB LAB. "+Verse,45),
+        void ExportReport(){using(var d=new SaveFileDialog{Filter="Relatório TXT|*.txt",FileName="thermal-diagnostico.txt"})if(d.ShowDialog()==DialogResult.OK){string content=File.Exists(LogPath)?File.ReadAllText(LogPath):"";File.WriteAllText(d.FileName,"YuriPHB POS Printer Studio "+ReleaseVersion+"\r\n"+content+"\r\n"+Verse,Encoding.UTF8);}}
+        void BuildHelp(){var f=Stack(Page("Ajuda / Sobre"));Add(f,Section("YuriPHB POS Printer Studio "+ReleaseVersion),Note("Yuri Gomes Junior — YuriPHB LAB. "+Verse,45),
             Section("Fluxo para iniciantes"),Note("1. Pareie a impressora no Windows (ou instale o driver USB oficial).\n2. Detecte e selecione a porta/fila correta, e escolha 58 ou 80 mm.\n3. Execute Teste ASCII e confirme que o papel saiu.\n4. Salve o perfil e acesse Imprimir.",105),
             Section("Autorização do Windows"),Note("O aplicativo abre como usuário comum; somente criar fila/driver pode solicitar UAC. A distribuição ainda não possui assinatura digital de publicador confiável; o SmartScreen pode mostrar um aviso. Não desative as proteções do Windows.",75),
             Section("Autotestes de software"),Note("A instalação executa testes automáticos sem impressora e salva o relatório local. A aprovação não comprova impressão física.",55),

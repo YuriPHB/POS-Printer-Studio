@@ -1,4 +1,6 @@
-# YuriPHB POS Printer Studio 1.0.0
+# YuriPHB POS Printer Studio — LAB 1.0.1
+
+> Branch candidata de correção de identidade. **Os pacotes em `dist/` e links de distribuição abaixo continuam sendo da edição oficial 1.0.0**, não constituem build da LAB. Veja [evidência da candidata](Documentacao/HOMOLOGACAO-1.0.1-LAB.md).
 
 Painel de configuração, impressão e diagnóstico para impressoras térmicas POS/ESC/POS, voltado a usuários, técnicos e manutenção de bancada. Windows 10/11 · 58/80 mm · Bluetooth SPP, RAW e TCP.
 
